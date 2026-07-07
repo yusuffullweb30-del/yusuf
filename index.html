@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL-MUKALA | Premium Slow-Cooked Heritage</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fbf8eb',
+                            100: '#f5edd1',
+                            200: '#ebd8a3',
+                            300: '#deb96c',
+                            400: '#d49b43',
+                            500: '#c57f29',
+                            600: '#a86220',
+                            700: '#86471c',
+                            800: '#6d391b',
+                            900: '#5c301a',
+                            950: '#35180c',
+                        },
+                        charcoal: {
+                            900: '#0d0d0d',
+                            950: '#050505',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js (For 3D Amber Glow Background) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a86220;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d49b43;
+        }
+        
+        /* Ambient Lighting Glares */
+        .gold-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(197, 127, 41, 0.12) 0%, transparent 75%);
+        }
+
+        /* Subtle Float Animation */
+        @keyframes subtleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-subtle {
+            animation: subtleFloat 5s ease-in-out infinite;
+        }
+
+        /* Prevent Tap Highlight Highlights on Mobile */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-charcoal-950 text-zinc-100 font-sans overflow-x-hidden antialiased select-none">
+
+
+    <!-- FIXED PREMIUM HEADER -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-charcoal-950/90 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <!-- Brand Identity -->
+            <a href="#hero" class="flex items-center space-x-3">
+                <span class="text-xl sm:text-2xl font-serif tracking-[0.2em] text-gold-400">
+                    AL-MUKALA
+                </span>
+                <span class="h-4 w-[1px] bg-gold-600/40 hidden sm:inline-block"></span>
+                <span class="text-[9px] uppercase tracking-[0.25em] text-zinc-400 hidden sm:inline-block">
+                    Adama flagship
+                </span>
+            </a>
+
+            <!-- Menu Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-[11px] uppercase tracking-[0.2em] text-zinc-400">
+                <a href="#hero" class="hover:text-gold-400 transition-colors">Home</a>
+                <a href="#showcase" class="hover:text-gold-400 transition-colors">Signature Dishes</a>
+                <a href="#gallery" class="hover:text-gold-400 transition-colors">Visuals</a>
+                <a href="#connect" class="hover:text-gold-400 transition-colors">Connect</a>
+            </nav>
+
+            <!-- Quick Action Elements -->
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <a href="#connect" class="bg-gradient-to-r from-gold-700 to-gold-600 hover:from-gold-600 hover:to-gold-500 text-charcoal-950 text-[10px] font-bold uppercase tracking-widest py-2.5 px-4 sm:px-5 rounded-full transition-all duration-300">
+                    Find Us
+                </a>
+                <button onclick="toggleMobileNav()" class="md:hidden text-zinc-300 hover:text-white p-2 min-w-[44px] min-h-[44px] flex items-center justify-center">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal-950 border-t border-zinc-900 px-6 py-6 space-y-4">
+            <a href="#hero" onclick="toggleMobileNav()" class="block text-xs uppercase tracking-widest text-zinc-400 hover:text-gold-400 py-2">Home</a>
+            <a href="#showcase" onclick="toggleMobileNav()" class="block text-xs uppercase tracking-widest text-zinc-400 hover:text-gold-400 py-2">Signature Dishes</a>
+            <a href="#gallery" onclick="toggleMobileNav()" class="block text-xs uppercase tracking-widest text-zinc-400 hover:text-gold-400 py-2">Visuals</a>
+            <a href="#connect" onclick="toggleMobileNav()" class="block text-xs uppercase tracking-widest text-zinc-400 hover:text-gold-400 py-2">Connect</a>
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Three.js Canvas Container for Floating Warmth Particles -->
+        <div id="canvas-container" class="absolute inset-0 z-0 opacity-80 pointer-events-none"></div>
+        
+        <!-- Vignette & Glow Overlays -->
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-transparent to-charcoal-950/80 z-10"></div>
+        <div class="absolute inset-0 gold-glow pointer-events-none z-10"></div>
+
+        <div class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center pt-12">
+            <!-- Saffron Smoked Badge -->
+            <div class="inline-flex items-center space-x-2 bg-gold-950/40 border border-gold-800/20 rounded-full px-4 py-1.5 mb-8 float-subtle">
+                <span class="w-1.5 h-1.5 bg-gold-400 rounded-full animate-pulse"></span>
+                <span class="text-[9px] font-bold uppercase tracking-[0.25em] text-gold-300">Yemeni & Horn Specialties</span>
+            </div>
+
+            <!-- Crisp Luxury Header -->
+            <h1 class="text-4xl sm:text-6xl md:text-8xl font-serif text-white tracking-tight leading-[1.05] mb-6">
+                Tradition <br class="sm:hidden"> <span class="italic text-gold-400">Slow-Cooked</span>
+            </h1>
+
+            <p class="max-w-lg mx-auto text-xs sm:text-sm text-zinc-400 font-light tracking-wide leading-relaxed mb-10">
+                Crafted in subterranean ovens. Slow-roasted over embers. Saffron-infused masterpieces served straight to the table in Adama.
+            </p>
+
+            <!-- Direct Jump Buttons -->
+            <div class="flex flex-row items-center justify-center gap-3 sm:gap-4">
+                <a href="#showcase" class="inline-flex items-center justify-center bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-charcoal-950 text-[10px] font-bold uppercase tracking-[0.2em] py-3.5 px-6 sm:px-8 rounded-full transition-all duration-300 min-h-[44px]">
+                    Our Specialties
+                </a>
+                <a href="#connect" class="inline-flex items-center justify-center bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-gold-400 text-[10px] font-bold uppercase tracking-[0.2em] py-3.5 px-6 sm:px-8 rounded-full transition-all duration-300 min-h-[44px]">
+                    Social Connect
+                </a>
+            </div>
+
+            <!-- Minimal Info Bar -->
+            <div class="grid grid-cols-3 gap-2 mt-16 max-w-2xl mx-auto pt-8 border-t border-white/5 text-center">
+                <div>
+                    <span class="block text-sm sm:text-lg font-serif text-gold-400">Adama</span>
+                    <span class="text-[8px] sm:text-[9px] uppercase tracking-wider text-zinc-500">11 Kebele, Oromia</span>
+                </div>
+                <div>
+                    <span id="hours-badge" class="block text-sm sm:text-lg font-serif text-emerald-400 animate-pulse">Open Now</span>
+                    <span class="text-[8px] sm:text-[9px] uppercase tracking-wider text-zinc-500">Daily Flavors</span>
+                </div>
+                <div>
+                    <span class="block text-sm sm:text-lg font-serif text-gold-400">100%</span>
+                    <span class="text-[8px] sm:text-[9px] uppercase tracking-wider text-zinc-500">Traditional Halal</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
+            <div class="w-5 h-8 border border-zinc-800 rounded-full flex justify-center p-1">
+                <div class="w-1 h-2 bg-gold-400 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SIGNATURE SHOWCASE SECTION -->
+    <section id="showcase" class="py-24 bg-charcoal-950 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <span class="text-gold-500 text-[10px] font-bold uppercase tracking-[0.3em] block mb-2">Our Culinary Legacy</span>
+                <h2 class="text-3xl md:text-5xl font-serif text-white">Signature Specialties</h2>
+                <p class="text-xs text-zinc-500 mt-2 max-w-md mx-auto">Hover or tap on thumbnails to view preparation, slow-roasting styles, and platted variations.</p>
+            </div>
+
+            <!-- Elegant Masonry Style Food Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Hanid -->
+                <div class="group bg-zinc-900/30 rounded-2xl overflow-hidden border border-zinc-900/80 hover:border-gold-800/40 transition-all duration-300 flex flex-col">
+                    <div class="relative h-72 sm:h-80 overflow-hidden bg-zinc-950">
+                        <img id="img-hanid" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" 
+                             alt="Saffron Hanid" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in"
+                             onclick="openLightbox('hanid')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-gold-600/95 text-charcoal-950 text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Yemeni Classic</span>
+                        
+                        <!-- Interactive Thumbnail Switchers -->
+                        <div class="absolute bottom-4 right-4 flex space-x-2 z-20">
+                            <button onclick="switchImage('hanid', 0, 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border-2 border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('hanid', 1, 'https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('hanid', 2, 'https://images.unsplash.com/photo-1514516345957-556ca7d90a29?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1514516345957-556ca7d90a29?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-serif text-white group-hover:text-gold-400 transition-colors mb-2">Saffron Hanid</h3>
+                            <p class="text-xs text-zinc-400 font-light leading-relaxed mb-4">
+                                Ultra-tender lamb slow-cooked to melting perfection inside authentic subterranean brick pits, infused heavily with cardamom and saffron threads.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] uppercase tracking-widest text-gold-500/80"><i class="fa-regular fa-clock mr-1.5"></i>8-Hour Pit Smoked</span>
+                            <button onclick="openLightbox('hanid')" class="text-[9px] uppercase tracking-wider text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>View Images</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mandi -->
+                <div class="group bg-zinc-900/30 rounded-2xl overflow-hidden border border-zinc-900/80 hover:border-gold-800/40 transition-all duration-300 flex flex-col">
+                    <div class="relative h-72 sm:h-80 overflow-hidden bg-zinc-950">
+                        <img id="img-mandi" src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=800&q=80" 
+                             alt="Traditional Mandi" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in"
+                             onclick="openLightbox('mandi')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-gold-600/95 text-charcoal-950 text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Smoked Legacy</span>
+                        
+                        <!-- Interactive Thumbnail Switchers -->
+                        <div class="absolute bottom-4 right-4 flex space-x-2 z-20">
+                            <button onclick="switchImage('mandi', 0, 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border-2 border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('mandi', 1, 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('mandi', 2, 'https://images.unsplash.com/photo-1590593162201-f67611a18b87?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1590593162201-f67611a18b87?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-serif text-white group-hover:text-gold-400 transition-colors mb-2">Yemeni Mandi</h3>
+                            <p class="text-xs text-zinc-400 font-light leading-relaxed mb-4">
+                                Authentic wood-smoked tender meats roasted gracefully inside our brick pit ovens, served on spiced basmati rice with freshly prepared hand-crushed salsa.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] uppercase tracking-widest text-gold-500/80"><i class="fa-solid fa-fire mr-1.5"></i>Brick Pit Roast</span>
+                            <button onclick="openLightbox('mandi')" class="text-[9px] uppercase tracking-wider text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>View Images</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arusto -->
+                <div class="group bg-zinc-900/30 rounded-2xl overflow-hidden border border-zinc-900/80 hover:border-gold-800/40 transition-all duration-300 flex flex-col">
+                    <div class="relative h-72 sm:h-80 overflow-hidden bg-zinc-950">
+                        <img id="img-arusto" src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80" 
+                             alt="Arusto Specialty" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in"
+                             onclick="openLightbox('arusto')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-gold-600/95 text-charcoal-950 text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Horn Highlight</span>
+                        
+                        <!-- Interactive Thumbnail Switchers -->
+                        <div class="absolute bottom-4 right-4 flex space-x-2 z-20">
+                            <button onclick="switchImage('arusto', 0, 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border-2 border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('arusto', 1, 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('arusto', 2, 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-serif text-white group-hover:text-gold-400 transition-colors mb-2">Arusto Roast</h3>
+                            <p class="text-xs text-zinc-400 font-light leading-relaxed mb-4">
+                                Premium roasted cuts of tender lamb shank spiced with deep East African dynamic herbs, rosemary roots, and garlic glazes.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] uppercase tracking-widest text-gold-500/80"><i class="fa-solid fa-leaf mr-1.5"></i>Fresh Regional Herbs</span>
+                            <button onclick="openLightbox('arusto')" class="text-[9px] uppercase tracking-wider text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>View Images</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Kitfo -->
+                <div class="group bg-zinc-900/30 rounded-2xl overflow-hidden border border-zinc-900/80 hover:border-gold-800/40 transition-all duration-300 flex flex-col">
+                    <div class="relative h-72 sm:h-80 overflow-hidden bg-zinc-950">
+                        <img id="img-kitfo" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" 
+                             alt="Kitfo Traditional" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in"
+                             onclick="openLightbox('kitfo')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-red-950/90 border border-red-800/50 text-red-300 text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Ethiopian Heritage</span>
+                        
+                        <!-- Interactive Thumbnail Switchers -->
+                        <div class="absolute bottom-4 right-4 flex space-x-2 z-20">
+                            <button onclick="switchImage('kitfo', 0, 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border-2 border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('kitfo', 1, 'https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('kitfo', 2, 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-serif text-white group-hover:text-gold-400 transition-colors mb-2">Ethiopian Kitfo</h3>
+                            <p class="text-xs text-zinc-400 font-light leading-relaxed mb-4">
+                                Hand-minced lean prime beef warmed with spicy mitmita hot pepper blends and purified house spiced clarified butter (niter kibbeh).
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] uppercase tracking-widest text-gold-500/80"><i class="fa-solid fa-pepper-hot mr-1.5"></i>Spiced Clarified Butter</span>
+                            <button onclick="openLightbox('kitfo')" class="text-[9px] uppercase tracking-wider text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>View Images</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kikil -->
+                <div class="group bg-zinc-900/30 rounded-2xl overflow-hidden border border-zinc-900/80 hover:border-gold-800/40 transition-all duration-300 flex flex-col">
+                    <div class="relative h-72 sm:h-80 overflow-hidden bg-zinc-950">
+                        <img id="img-kikil" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" 
+                             alt="Kikil Beef Soup" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in"
+                             onclick="openLightbox('kikil')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-gold-600/95 text-charcoal-950 text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Bone Broth</span>
+                        
+                        <!-- Interactive Thumbnail Switchers -->
+                        <div class="absolute bottom-4 right-4 flex space-x-2 z-20">
+                            <button onclick="switchImage('kikil', 0, 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border-2 border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('kikil', 1, 'https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('kikil', 2, 'https://images.unsplash.com/photo-1547592165-e1d17fed6006?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1547592165-e1d17fed6006?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-serif text-white group-hover:text-gold-400 transition-colors mb-2">Rich Kikil</h3>
+                            <p class="text-xs text-zinc-400 font-light leading-relaxed mb-4">
+                                Hearty beef shank bones slow-simmered tirelessly for hours into a restorative, warm, rich broth saturated with collagen and local traditional herbs.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] uppercase tracking-widest text-gold-500/80"><i class="fa-solid fa-bowl-food mr-1.5"></i>Marrow Extraction</span>
+                            <button onclick="openLightbox('kikil')" class="text-[9px] uppercase tracking-wider text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>View Images</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spiced Xibs -->
+                <div class="group bg-zinc-900/30 rounded-2xl overflow-hidden border border-zinc-900/80 hover:border-gold-800/40 transition-all duration-300 flex flex-col">
+                    <div class="relative h-72 sm:h-80 overflow-hidden bg-zinc-950">
+                        <img id="img-xibs" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" 
+                             alt="Crispy Ribs Xibs" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in"
+                             onclick="openLightbox('xibs')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-gold-600/95 text-charcoal-950 text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Premium Cut</span>
+                        
+                        <!-- Interactive Thumbnail Switchers -->
+                        <div class="absolute bottom-4 right-4 flex space-x-2 z-20">
+                            <button onclick="switchImage('xibs', 0, 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border-2 border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('xibs', 1, 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('xibs', 2, 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-serif text-white group-hover:text-gold-400 transition-colors mb-2">Spiced Xibs</h3>
+                            <p class="text-xs text-zinc-400 font-light leading-relaxed mb-4">
+                                Premium selected short ribs flame-glazed with a secret blend of local dry rubs, crispy edges, and buttery interiors.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] uppercase tracking-widest text-gold-500/80"><i class="fa-solid fa-fire-flame-curved mr-1.5"></i>Flame Seared</span>
+                            <button onclick="openLightbox('xibs')" class="text-[9px] uppercase tracking-wider text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>View Images</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chicken Juice -->
+                <div class="group bg-zinc-900/30 rounded-2xl overflow-hidden border border-zinc-900/80 hover:border-gold-800/40 transition-all duration-300 flex flex-col">
+                    <div class="relative h-72 sm:h-80 overflow-hidden bg-zinc-950">
+                        <img id="img-chicken" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" 
+                             alt="Chicken Juice Broth" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in"
+                             onclick="openLightbox('chicken')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-gold-600/95 text-charcoal-950 text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">House Starter</span>
+                        
+                        <!-- Interactive Thumbnail Switchers -->
+                        <div class="absolute bottom-4 right-4 flex space-x-2 z-20">
+                            <button onclick="switchImage('chicken', 0, 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border-2 border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('chicken', 1, 'https://images.unsplash.com/photo-1594756202469-9ff9799a2e4e?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1594756202469-9ff9799a2e4e?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('chicken', 2, 'https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-serif text-white group-hover:text-gold-400 transition-colors mb-2">Chicken Juice</h3>
+                            <p class="text-xs text-zinc-400 font-light leading-relaxed mb-4">
+                                Our signature crystal-clear broth. Simmered tirelessly with select root herbs to awaken taste buds ahead of the main feast.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] uppercase tracking-widest text-gold-500/80"><i class="fa-solid fa-mug-hot mr-1.5"></i>Pre-Feast Elixir</span>
+                            <button onclick="openLightbox('chicken')" class="text-[9px] uppercase tracking-wider text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>View Images</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Refreshments -->
+                <div class="group bg-zinc-900/30 rounded-2xl overflow-hidden border border-zinc-900/80 hover:border-gold-800/40 transition-all duration-300 flex flex-col md:col-span-2 lg:col-span-2">
+                    <div class="relative h-72 sm:h-80 overflow-hidden bg-zinc-950">
+                        <img id="img-drinks" src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1200&q=80" 
+                             alt="Cold Drinks" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in"
+                             onclick="openLightbox('drinks')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-gold-600/95 text-charcoal-950 text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Zero Alcohol</span>
+                        
+                        <!-- Interactive Thumbnail Switchers -->
+                        <div class="absolute bottom-4 right-4 flex space-x-2 z-20">
+                            <button onclick="switchImage('drinks', 0, 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1200&q=80')" class="w-8 h-8 rounded-md overflow-hidden border-2 border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('drinks', 1, 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="switchImage('drinks', 2, 'https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?auto=format&fit=crop&w=800&q=80')" class="w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none">
+                                <img src="https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-serif text-white group-hover:text-gold-400 transition-colors mb-2">Chilled Refreshments</h3>
+                            <p class="text-xs text-zinc-400 font-light leading-relaxed mb-4">
+                                Crisp Pepsi, vibrant carbonated Mirinda, and crystal cold bottled mountain spring water. Pure premium soft refreshments selected to elevate rich traditional dining.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] uppercase tracking-widest text-gold-500/80"><i class="fa-solid fa-icicles mr-1.5"></i>Ice Chilled Selection</span>
+                            <button onclick="openLightbox('drinks')" class="text-[9px] uppercase tracking-wider text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>View Images</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- VISUAL GALLERY WALL -->
+    <section id="gallery" class="py-20 bg-zinc-900/10 border-y border-zinc-900/60 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <span class="text-gold-500 text-[10px] font-bold uppercase tracking-[0.3em] block mb-2">Atmosphere & Textures</span>
+                <h3 class="text-2xl md:text-3xl font-serif text-white">Visual Showcase</h3>
+            </div>
+
+            <!-- Fluid Photo Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="relative group h-48 sm:h-64 rounded-xl overflow-hidden cursor-pointer" onclick="openFullscreenDirect('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" 
+                         alt="Meat Pull" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                        <span class="text-[9px] uppercase tracking-widest text-white border-b border-gold-500 pb-1">Tender Roasts</span>
+                    </div>
+                </div>
+                <div class="relative group h-48 sm:h-64 rounded-xl overflow-hidden cursor-pointer" onclick="openFullscreenDirect('https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=600&q=80" 
+                         alt="Saffron Rice Close up" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                        <span class="text-[9px] uppercase tracking-widest text-white border-b border-gold-500 pb-1">Saffron Rice</span>
+                    </div>
+                </div>
+                <div class="relative group h-48 sm:h-64 rounded-xl overflow-hidden cursor-pointer" onclick="openFullscreenDirect('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80" 
+                         alt="Kitfo prep" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                        <span class="text-[9px] uppercase tracking-widest text-white border-b border-gold-500 pb-1">Spiced Butter</span>
+                    </div>
+                </div>
+                <div class="relative group h-48 sm:h-64 rounded-xl overflow-hidden cursor-pointer" onclick="openFullscreenDirect('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80" 
+                         alt="Broths" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                        <span class="text-[9px] uppercase tracking-widest text-white border-b border-gold-500 pb-1">Simmered Broth</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SOCIAL CONNECT & LOCATION -->
+    <section id="connect" class="py-24 bg-charcoal-950 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Location Details & Offline Maps Frame -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-gold-500 text-[10px] font-bold uppercase tracking-[0.3em] block">Visit the Flagship</span>
+                    <h2 class="text-3xl md:text-5xl font-serif text-white leading-tight">Adama, Ethiopia</h2>
+                    
+                    <div class="text-zinc-400 font-light space-y-4 text-xs sm:text-sm leading-relaxed">
+                        <p>
+                            Experience Al-Mukala's slow-cooked heritage live. Find us in the heart of Adama, highly reachable with convenient private parking and beautiful, atmospheric traditional layout spaces.
+                        </p>
+                        <!-- Structured Address Badge -->
+                        <div class="p-4 bg-zinc-900/40 rounded-xl border border-zinc-900 flex items-start space-x-3">
+                            <i class="fa-solid fa-map-location-dot text-gold-400 mt-1 text-base"></i>
+                            <div>
+                                <h4 class="text-white text-xs font-bold uppercase tracking-wider">Exact Location</h4>
+                                <p class="text-xs text-zinc-400 mt-1">11 Kebele, Adama, Oromia, Ethiopia</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clean Map Simulation Graphic -->
+                    <div class="relative w-full h-48 rounded-2xl overflow-hidden border border-zinc-900 bg-zinc-950 flex flex-col justify-center items-center text-center p-6 group">
+                        <div class="absolute inset-0 bg-cover bg-center opacity-25 filter grayscale" style="background-image: url('https://placehold.co/600x300/121212/c57f29?text=Adama+11+Kebele+Map')"></div>
+                        <div class="relative z-10 space-y-3">
+                            <i class="fa-solid fa-location-crosshairs text-3xl text-gold-500 group-hover:scale-110 transition-transform duration-300"></i>
+                            <div>
+                                <h4 class="text-white text-xs font-semibold uppercase tracking-widest">Get Directions</h4>
+                                <span class="text-[10px] text-zinc-500 block">Click below to trace our route</span>
+                            </div>
+                            <a href="https://maps.google.com/?q=Adama,Ethiopia,11,Kebele" target="_blank" class="inline-flex items-center text-[10px] font-bold uppercase tracking-widest text-gold-400 hover:text-gold-300 border-b border-gold-600 pb-0.5">
+                                Open Google Maps <i class="fa-solid fa-arrow-up-right-from-square ml-1.5 text-[8px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Connect Hub -->
+                <div class="lg:col-span-6 space-y-8 bg-zinc-900/30 border border-zinc-900/80 p-6 sm:p-8 rounded-3xl">
+                    <div class="border-b border-white/5 pb-4">
+                        <span class="text-gold-500 text-[10px] font-bold uppercase tracking-[0.3em] block mb-1">Bookings & Questions</span>
+                        <h3 class="text-xl sm:text-2xl font-serif text-white">Direct Social Connect</h3>
+                        <p class="text-xs text-zinc-500 mt-1">No complicated forms. Message us on your preferred social media platform to reserve a table or ask about our fresh roasts.</p>
+                    </div>
+
+                    <!-- Big Interactive Link Panels -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        
+                        <!-- Telegram Link -->
+                        <a href="https://t.me" target="_blank" class="p-4 bg-zinc-950/85 hover:bg-zinc-900/80 rounded-xl border border-zinc-900 hover:border-sky-500/30 flex items-center space-x-3 transition-all duration-300 group min-h-[56px]">
+                            <div class="w-10 h-10 rounded-full bg-sky-950/30 flex items-center justify-center text-sky-400 group-hover:scale-105 transition-transform">
+                                <i class="fa-brands fa-telegram text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-semibold text-white">Telegram Chat</span>
+                                <span class="block text-[10px] text-zinc-500 font-light">Order & Table Updates</span>
+                            </div>
+                        </a>
+
+                        <!-- WhatsApp Link -->
+                        <a href="https://wa.me" target="_blank" class="p-4 bg-zinc-950/85 hover:bg-zinc-900/80 rounded-xl border border-zinc-900 hover:border-emerald-500/30 flex items-center space-x-3 transition-all duration-300 group min-h-[56px]">
+                            <div class="w-10 h-10 rounded-full bg-emerald-950/30 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-semibold text-white">WhatsApp</span>
+                                <span class="block text-[10px] text-zinc-500 font-light">Direct Message</span>
+                            </div>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="https://instagram.com" target="_blank" class="p-4 bg-zinc-950/85 hover:bg-zinc-900/80 rounded-xl border border-zinc-900 hover:border-pink-500/30 flex items-center space-x-3 transition-all duration-300 group min-h-[56px]">
+                            <div class="w-10 h-10 rounded-full bg-pink-950/30 flex items-center justify-center text-pink-400 group-hover:scale-105 transition-transform">
+                                <i class="fa-brands fa-instagram text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-semibold text-white">Instagram</span>
+                                <span class="block text-[10px] text-zinc-500 font-light">Visual Moments</span>
+                            </div>
+                        </a>
+
+                        <!-- TikTok -->
+                        <a href="https://tiktok.com" target="_blank" class="p-4 bg-zinc-950/85 hover:bg-zinc-900/80 rounded-xl border border-zinc-900 hover:border-zinc-300/30 flex items-center space-x-3 transition-all duration-300 group min-h-[56px]">
+                            <div class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
+                                <i class="fa-brands fa-tiktok text-sm"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-semibold text-white">TikTok Feed</span>
+                                <span class="block text-[10px] text-zinc-500 font-light">Behind The Scenes</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Direct Voice Call Panel -->
+                    <div class="p-5 bg-gold-950/10 border border-gold-800/10 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-gold-950/30 flex items-center justify-center text-gold-400">
+                                <i class="fa-solid fa-phone-volume text-base"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-xs font-semibold uppercase tracking-wider">Voice Call</h4>
+                                <span class="text-[10px] text-zinc-500">Instant verbal reservations</span>
+                            </div>
+                        </div>
+                        <a href="tel:+251911000000" class="text-[10px] font-bold uppercase tracking-widest bg-gold-500 hover:bg-gold-400 text-charcoal-950 py-3 px-6 rounded-full transition-colors min-h-[44px] flex items-center justify-center">
+                            Call Direct
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-zinc-900 bg-charcoal-950 py-12 relative z-10 text-center sm:text-left">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6 mb-8">
+                <!-- Branding -->
+                <div>
+                    <span class="text-lg font-serif tracking-[0.2em] text-gold-400 block">AL-MUKALA</span>
+                    <span class="text-[9px] uppercase tracking-[0.2em] text-zinc-500 mt-1 block">Authentic Slow-Roast Heritage</span>
+                </div>
+
+                <!-- Essential Quick Links -->
+                <div class="flex space-x-6 text-[10px] uppercase tracking-widest text-zinc-500">
+                    <a href="#hero" class="hover:text-gold-400 transition-colors">Home</a>
+                    <a href="#showcase" class="hover:text-gold-400 transition-colors">Specialties</a>
+                    <a href="#gallery" class="hover:text-gold-400 transition-colors">Visuals</a>
+                    <a href="#connect" class="hover:text-gold-400 transition-colors">Connect</a>
+                </div>
+            </div>
+
+            <!-- Slogan & Alcohol Disclaimer -->
+            <div class="border-t border-zinc-900/60 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] text-zinc-600">
+                <p>Proudly Serving Adama. Halal Selection. Strictly non-alcoholic beverages.</p>
+                <p>&copy; 2026 AL-MUKALA Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- LIGHTBOX MULTI-IMAGE OVERLAY -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4">
+        <!-- Close Button -->
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-gold-400 text-2xl p-2 z-50 min-w-[44px] min-h-[44px] flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Image Gallery Display Frame -->
+        <div class="relative max-w-4xl w-full h-[60vh] sm:h-[70vh] flex items-center justify-center">
+            <!-- Left Arrow -->
+            <button onclick="prevLightboxImage()" class="absolute left-2 sm:left-4 text-white hover:text-gold-400 text-xl sm:text-2xl p-3 z-20 bg-black/40 hover:bg-black/60 rounded-full transition-all min-w-[44px] min-h-[44px]">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <!-- Main Interactive Lightbox Picture -->
+            <img id="lightbox-main-img" src="" alt="Culinary Gallery Enlarged" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl transition-all duration-300">
+
+            <!-- Right Arrow -->
+            <button onclick="nextLightboxImage()" class="absolute right-2 sm:right-4 text-white hover:text-gold-400 text-xl sm:text-2xl p-3 z-20 bg-black/40 hover:bg-black/60 rounded-full transition-all min-w-[44px] min-h-[44px]">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Lightbox Caption & Indicator Dots -->
+        <div class="mt-6 text-center space-y-3">
+            <span id="lightbox-caption" class="text-sm font-serif text-white tracking-wider block">Signature Showcase Image</span>
+            <div id="lightbox-dots" class="flex items-center justify-center space-x-2">
+                <!-- Javascript mounts active pagination circles -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC & 3D INTERACTION ENGINE -->
+    <script>
+        let scene, camera, renderer, particleSystem;
+        const particleCount = 100;
+        let mouseX = 0, mouseY = 0;
+        let targetX = 0, targetY = 0;
+
+        // Structured Image Array for Lightbox Navigation
+        const dishGalleries = {
+            'hanid': [
+                'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1514516345957-556ca7d90a29?auto=format&fit=crop&w=1200&q=80'
+            ],
+            'mandi': [
+                'https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1590593162201-f67611a18b87?auto=format&fit=crop&w=1200&q=80'
+            ],
+            'arusto': [
+                'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80'
+            ],
+            'kitfo': [
+                'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80'
+            ],
+            'kikil': [
+                'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1547592165-e1d17fed6006?auto=format&fit=crop&w=1200&q=80'
+            ],
+            'xibs': [
+                'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=1200&q=80'
+            ],
+            'chicken': [
+                'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1594756202469-9ff9799a2e4e?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=1200&q=80'
+            ],
+            'drinks': [
+                'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?auto=format&fit=crop&w=1200&q=80'
+            ]
+        };
+
+        let currentGalleryKey = '';
+        let currentGalleryIndex = 0;
+
+        // Initialize Three.js Ambient Particle Space
+        function initThreeJS() {
+            const container = document.getElementById('canvas-container');
+            if (!container) return;
+
+            // Scene setup
+            scene = new THREE.Scene();
+
+            // Camera setup
+            camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 120;
+
+            // Renderer setup
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Particles Geometry setup
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const scales = new Float32Array(particleCount);
+
+            // Soft layout to simulate warmth, saffron embers & steam rising
+            for (let i = 0; i < particleCount; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 220;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 160;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 100;
+
+                scales[i] = Math.random() * 2.0 + 0.5;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('scale', new THREE.BufferAttribute(scales, 1));
+
+            // Ember Material configuration
+            const pMaterial = new THREE.PointsMaterial({
+                color: 0xc57f29, // Saffron Gold Amber tone
+                size: 2.0,
+                transparent: true,
+                opacity: 0.6,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            // Assembler
+            particleSystem = new THREE.Points(geometry, pMaterial);
+            scene.add(particleSystem);
+
+            // Dynamic Interaction Watchers
+            window.addEventListener('resize', onWindowResize);
+            window.addEventListener('mousemove', onMouseMove);
+            // Touch interaction
+            window.addEventListener('touchmove', onTouchMove, { passive: true });
+
+            animate();
+        }
+
+        // Mouse coordinates
+        function onMouseMove(event) {
+            mouseX = (event.clientX - window.innerWidth / 2) * 0.04;
+            mouseY = (event.clientY - window.innerHeight / 2) * 0.04;
+        }
+
+        // Mobile swipe/movement tracking
+        function onTouchMove(event) {
+            if(event.touches.length > 0) {
+                mouseX = (event.touches[0].clientX - window.innerWidth / 2) * 0.04;
+                mouseY = (event.touches[0].clientY - window.innerHeight / 2) * 0.04;
+            }
+        }
+
+        // Resize behavior
+        function onWindowResize() {
+            const container = document.getElementById('canvas-container');
+            if (!container || !camera || !renderer) return;
+
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        // Loop execution
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Camera moves smoothly tracking coords
+            targetX += (mouseX - targetX) * 0.05;
+            targetY += (mouseY - targetY) * 0.05;
+
+            camera.position.x += (targetX - camera.position.x) * 0.05;
+            camera.position.y += (-targetY - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
+
+            // Steam upward motion
+            const positions = particleSystem.geometry.attributes.position.array;
+            for (let i = 0; i < particleCount; i++) {
+                positions[i * 3 + 1] += 0.07; // Rise speed
+                positions[i * 3] += Math.sin(positions[i * 3 + 1] * 0.03) * 0.03; // side drift
+
+                // Loop particles back down
+                if (positions[i * 3 + 1] > 80) {
+                    positions[i * 3 + 1] = -80;
+                    positions[i * 3] = (Math.random() - 0.5) * 220;
+                }
+            }
+
+            particleSystem.geometry.attributes.position.needsUpdate = true;
+            renderer.render(scene, camera);
+        }
+
+
+        // Switch Main Card Image based on Thumbnail Clicks
+        function switchImage(dishId, index, srcUrl) {
+            const mainImg = document.getElementById(`img-${dishId}`);
+            if (!mainImg) return;
+
+            // Change Source
+            mainImg.src = srcUrl;
+
+            // Update active state border on thumbnail container
+            const container = mainImg.parentElement;
+            const buttons = container.querySelectorAll('button');
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = "w-8 h-8 rounded-md overflow-hidden border-2 border-gold-400 transition-all focus:outline-none";
+                } else {
+                    btn.className = "w-8 h-8 rounded-md overflow-hidden border border-zinc-600 hover:border-gold-400 transition-all focus:outline-none";
+                }
+            });
+        }
+
+        // Toggle Responsive Nav Menu
+        function toggleMobileNav() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = "fa-solid fa-xmark text-lg";
+            } else {
+                menu.classList.add('hidden');
+                icon.className = "fa-solid fa-bars text-lg";
+            }
+        }
+
+        // Lightbox Functions
+        function openLightbox(dishKey) {
+            currentGalleryKey = dishKey;
+            currentGalleryIndex = 0;
+            updateLightboxContent();
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+
+        // Directly open custom link in Lightbox
+        function openFullscreenDirect(url) {
+            currentGalleryKey = 'direct';
+            dishGalleries['direct'] = [url];
+            currentGalleryIndex = 0;
+            updateLightboxContent();
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+
+        function nextLightboxImage() {
+            const list = dishGalleries[currentGalleryKey];
+            if (!list) return;
+            currentGalleryIndex = (currentGalleryIndex + 1) % list.length;
+            updateLightboxContent();
+        }
+
+        function prevLightboxImage() {
+            const list = dishGalleries[currentGalleryKey];
+            if (!list) return;
+            currentGalleryIndex = (currentGalleryIndex - 1 + list.length) % list.length;
+            updateLightboxContent();
+        }
+
+        function setLightboxIndex(index) {
+            currentGalleryIndex = index;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const list = dishGalleries[currentGalleryKey];
+            if (!list) return;
+
+            const imgElement = document.getElementById('lightbox-main-img');
+            imgElement.src = list[currentGalleryIndex];
+
+            // Render Captions
+            const cap = document.getElementById('lightbox-caption');
+            const formattedName = currentGalleryKey.charAt(0).toUpperCase() + currentGalleryKey.slice(1);
+            cap.innerText = `Al-Mukala ${formattedName} - Perspective ${currentGalleryIndex + 1} of ${list.length}`;
+
+            // Build indicator dots
+            const dotsContainer = document.getElementById('lightbox-dots');
+            dotsContainer.innerHTML = '';
+            
+            if (list.length > 1) {
+                list.forEach((_, idx) => {
+                    const dot = document.createElement('button');
+                    dot.className = `w-2 h-2 rounded-full transition-all ${idx === currentGalleryIndex ? 'bg-gold-400 w-4' : 'bg-zinc-600'}`;
+                    dot.onclick = () => setLightboxIndex(idx);
+                    dotsContainer.appendChild(dot);
+                });
+            }
+        }
+
+        // Dynamic Hours Badge State
+        function checkRestaurantHours() {
+            const badge = document.getElementById('hours-badge');
+            if(!badge) return;
+            
+            const now = new Date();
+            const hour = now.getHours();
+            
+            // Assume open from 11 AM to 11 PM
+            if (hour >= 11 && hour < 23) {
+                badge.innerText = "Open Now";
+                badge.className = "block text-sm sm:text-lg font-serif text-emerald-400 animate-pulse";
+            } else {
+                badge.innerText = "Closed Now";
+                badge.className = "block text-sm sm:text-lg font-serif text-amber-500";
+            }
+        }
+
+        // Startup Hooks
+        window.onload = function() {
+            initThreeJS();
+            checkRestaurantHours();
+        };
+
+        // Swipe & Navigation Gestures for Lightbox
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.getElementById('lightbox').addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.getElementById('lightbox').addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleGesture();
+        }, { passive: true });
+
+        function handleGesture() {
+            if (touchEndX < touchStartX - 50) {
+                nextLightboxImage(); // Swiped left
+            }
+            if (touchEndX > touchStartX + 50) {
+                prevLightboxImage(); // Swiped right
+            }
+        }
+    </script>
+</body>
+</html>
